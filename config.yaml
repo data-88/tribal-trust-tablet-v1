@@ -1,0 +1,84 @@
+# Tribal Trust Ledger Configuration
+
+# Hardware Configuration
+hardware:
+  eink_display:
+    type: "epd4in2"  # 4.2 inch e-ink display
+    rotation: 0
+    width: 400
+    height: 300
+  
+  leds:
+    data_update_pin: 18
+    error_pin: 23
+    heartbeat_pin: 24
+  
+  thermal_printer:
+    port: "/dev/ttyUSB0"
+    baudrate: 9600
+    timeout: 1
+
+# GPS Configuration
+gps:
+  bernie_tag_id: "BERNIE_001"
+  gad_tag_id: "GAD_001"
+  update_interval: 300  # 5 minutes
+  max_distance: 10000   # 10km
+
+# Data Sources
+data_sources:
+  power_reliability:
+    source: "local_monitoring"
+    update_interval: 60  # 1 minute
+    window_hours: 24
+  
+  delivery_trust:
+    source: "delivery_api"
+    update_interval: 300  # 5 minutes
+    sample_size: 100
+  
+  currency_rates:
+    usd_zar_source: "yfinance"
+    btc_zar_source: "ccxt"
+    update_interval: 300  # 5 minutes
+  
+  telegram_mood:
+    bot_token: "${TELEGRAM_BOT_TOKEN}"
+    chat_id: "${TELEGRAM_CHAT_ID}"
+    update_interval: 60  # 1 minute
+    emoji_count: 6
+
+# AWS S3 Configuration
+aws:
+  bucket_name: "${S3_BUCKET_NAME}"
+  region: "${AWS_REGION}"
+  access_key: "${AWS_ACCESS_KEY_ID}"
+  secret_key: "${AWS_SECRET_ACCESS_KEY}"
+  upload_interval: 3600  # 1 hour
+
+# Heartbeat Configuration
+heartbeat:
+  server_url: "${HEARTBEAT_SERVER_URL}"
+  interval: 300  # 5 minutes
+  timeout: 30
+  max_failures: 576  # 48 hours worth of 5-minute intervals
+
+# Display Configuration
+display:
+  refresh_interval: 60  # 1 minute
+  font_size_large: 48
+  font_size_medium: 32
+  font_size_small: 24
+  font_size_tiny: 16
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  file: "/var/log/tribal_trust_ledger.log"
+  max_size: "10MB"
+  backup_count: 5
+
+# Emergency Configuration
+emergency:
+  last_known_good_file: "/tmp/last_known_good.json"
+  stale_data_threshold: 172800  # 48 hours in seconds 
